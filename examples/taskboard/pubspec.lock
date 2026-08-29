@@ -1165,10 +1165,10 @@ packages:
     dependency: "direct dev"
     description:
       name: react_tool
-      sha256: b91b3b140e067501290e371344979947b62bc12d10fb5252333330d99539d645
+      sha256: "087bcde0f35fa68df1d2aae32976ff9ce2dfb505a09087244c572721887c40a7"
       url: "https://pub.dev"
     source: hosted
-    version: "0.2.5"
+    version: "0.2.6"
   react_web:
     dependency: "direct main"
     description:

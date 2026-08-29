@@ -877,34 +877,34 @@ packages:
     dependency: transitive
     description:
       name: ormed
-      sha256: b92d77f2dfc21da570160643f8bdefb9d793bcd3bf3e736bc7423da0644e89db
+      sha256: "0bd85742eeca36e057d4f6edfd21c8611b4ab0219bb2cf1206581699bcce1a5c"
       url: "https://pub.dev"
     source: hosted
-    version: "0.3.0"
+    version: "0.3.1"
   ormed_sqlite:
     dependency: transitive
     description:
       name: ormed_sqlite
-      sha256: "147a16273ea030fec490bd0bc78ddda01208d69ebb7ce02a34d5bc53265f47fd"
+      sha256: "8e61eeb4f27d30d83d86a7bbedff731a4bb1c93d793bf741e9b96c0c620731fa"
       url: "https://pub.dev"
     source: hosted
-    version: "0.4.0"
+    version: "0.4.1"
   ormed_sqlite_core:
     dependency: transitive
     description:
       name: ormed_sqlite_core
-      sha256: "0a019f23b7f2dfe0a68237511176b7801958b22739bfaee8bc94eecd78f4dbd0"
+      sha256: "6347c6bed3cb2c801b9c2048e6d780fdac4ffcba0de352722633e3be1f1082bd"
       url: "https://pub.dev"
     source: hosted
-    version: "0.2.0"
+    version: "0.2.1"
   ormed_sqlite_web:
     dependency: transitive
     description:
       name: ormed_sqlite_web
-      sha256: "53db1d4b328837a76c59ea84cb54da9fc3e1e52dd5feebceee2914cbf2feea7a"
+      sha256: "4438314f8f6b6b23ca2b2e977d74a048de41941e688bd5a6b26510558a7ba94c"
       url: "https://pub.dev"
     source: hosted
-    version: "0.2.0"
+    version: "0.2.1"
   package_config:
     dependency: transitive
     description:
@@ -1101,10 +1101,10 @@ packages:
     dependency: "direct dev"
     description:
       name: react_tool
-      sha256: b91b3b140e067501290e371344979947b62bc12d10fb5252333330d99539d645
+      sha256: "087bcde0f35fa68df1d2aae32976ff9ce2dfb505a09087244c572721887c40a7"
       url: "https://pub.dev"
     source: hosted
-    version: "0.2.5"
+    version: "0.2.6"
   react_web:
     dependency: "direct main"
     description:
