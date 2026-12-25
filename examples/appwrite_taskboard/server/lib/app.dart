@@ -1,7 +1,5 @@
-import 'dart:convert';
-
 import 'package:appwrite_taskboard_shared/appwrite_taskboard_shared.dart';
-import 'package:http/http.dart' as http;
+import 'package:dart_appwrite/dart_appwrite.dart' as aw;
 import 'package:routed_core/routed_core.dart';
 
 /// Verifies Appwrite JWTs by asking Appwrite who the token belongs to.
@@ -11,39 +9,19 @@ import 'package:routed_core/routed_core.dart';
 /// (see `Account.createJWT`) to this server, which resolves it to a user
 /// profile with the Appwrite API. The server API key never leaves the
 /// server; this verifier needs only the endpoint + project ID.
-///
-/// Implemented as a direct REST call (`GET /account` with the JWT header)
-/// so the server stays Flutter-free and unit-testable without the
-/// Appwrite client SDK.
 class SessionVerifier {
-  SessionVerifier({
-    required this.endpoint,
-    required this.projectId,
-    http.Client? httpClient,
-  }) : _httpClient = httpClient ?? http.Client();
+  SessionVerifier({required this.endpoint, required this.projectId});
 
   final String endpoint;
   final String projectId;
-  final http.Client _httpClient;
 
   Future<UserProfile> verify(String jwt) async {
-    final response = await _httpClient.get(
-      Uri.parse('$endpoint/account'),
-      headers: {
-        'content-type': 'application/json',
-        'x-appwrite-project': projectId,
-        'x-appwrite-jwt': jwt,
-      },
-    );
-    if (response.statusCode != 200) {
-      throw StateError('Appwrite rejected the JWT (${response.statusCode})');
-    }
-    final json = jsonDecode(response.body) as Map<String, dynamic>;
-    return UserProfile.fromJson({
-      'id': json['\$id'],
-      'name': json['name'],
-      'email': json['email'],
-    });
+    final client = aw.Client()
+        .setEndpoint(endpoint)
+        .setProject(projectId)
+        .setJWT(jwt);
+    final user = await aw.Account(client).get();
+    return UserProfile(id: user.$id, name: user.name, email: user.email);
   }
 }
 

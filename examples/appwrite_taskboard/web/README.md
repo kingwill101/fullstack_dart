@@ -27,6 +27,6 @@ Appwrite project (the `infra/` stack registers `localhost`).
 jaspr build --dart-define=APPWRITE_PROJECT_ID=<your-project-id>
 ```
 
-Auth uses direct Appwrite REST calls (see `lib/appwrite_auth.dart`)
-because `package:appwrite` 29.x depends on `dart:ui` types that cannot
-compile into a Jaspr bundle.
+Auth uses `dart_appwrite` (see `lib/appwrite_auth.dart`), the pure-Dart
+Appwrite SDK — the Flutter-coupled `appwrite` package cannot compile
+into a Jaspr bundle.

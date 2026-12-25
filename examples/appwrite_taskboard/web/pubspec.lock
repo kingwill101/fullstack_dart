@@ -152,6 +152,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.0.2"
+  dart_appwrite:
+    dependency: "direct main"
+    description:
+      name: dart_appwrite
+      sha256: f8be669c50ecc015f1bd3ee912d4e7bb96c32c40c2ed8f0a32aa1b5fc3e3bf04
+      url: "https://pub.dev"
+    source: hosted
+    version: "32.1.0"
   dart_style:
     dependency: transitive
     description:

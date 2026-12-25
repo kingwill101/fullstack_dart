@@ -59,10 +59,10 @@ toolchains).
    JWT header) and returns the user profile, or 401.
 
 The Appwrite API key never reaches clients — only the endpoint, project
-ID, and the short-lived session JWT cross the wire. Note that
-`package:appwrite` 29.x pulls in `dart:ui` types, so the web (Jaspr) and
-server shells use equivalent REST calls over `package:http`; the Flutter
-shell uses the SDK.
+ID, and the short-lived session JWT cross the wire. SDK split: the server
+and web shells use `dart_appwrite` (pure Dart — compiles on the VM and
+into Jaspr's JS bundle), while the Flutter shell uses the `appwrite`
+Flutter package.
 
 ## Prerequisites
 

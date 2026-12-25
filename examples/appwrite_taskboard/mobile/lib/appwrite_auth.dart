@@ -1,11 +1,11 @@
 import 'package:appwrite/appwrite.dart' as aw;
 import 'package:appwrite_taskboard_shared/appwrite_taskboard_shared.dart';
 
-/// [AuthGateway] backed by the Appwrite Flutter SDK (package:appwrite).
+/// [AuthGateway] backed by the Appwrite Flutter package (`appwrite`).
 ///
-/// The web shell uses REST instead because package:appwrite 29.x pulls in
-/// `dart:ui` types that cannot compile into a Jaspr bundle; on Flutter the
-/// SDK is the idiomatic choice.
+/// The server and web shells use `dart_appwrite` instead: it is pure Dart,
+/// while `appwrite` 29.x pulls in Flutter (`dart:ui`) types that cannot
+/// compile into a Jaspr bundle or a plain Dart VM server.
 class AppwriteAuthGateway implements AuthGateway {
   AppwriteAuthGateway(this.config)
     : _account = aw.Account(
