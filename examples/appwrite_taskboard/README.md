@@ -75,15 +75,27 @@ Flutter package.
 
 ## Run
 
-Provision the Appwrite project (needs an organization API key):
+Provision the Appwrite project in two phases (organization key first,
+then a project key — see `infra/lib/stack.dart` for why):
 
 ```bash
 cd infra
 pulumi stack init dev
-pulumi config set --secret appwrite:organizationApiKey <org-api-key>
 pulumi config set appwrite:organizationId <organization-id>
-pulumi up
+pulumi config set --secret appwrite:organizationApiKey <org-api-key>
+pulumi config set --secret appwrite:apiKey <org-api-key>   # same key, phase 1
+pulumi up   # creates the project + mints nothing else yet
+
+# Create a project API key for the new project in the Appwrite Console
+# (project settings → API Keys), then switch the default provider to it:
+pulumi config set --secret appwrite:apiKey <project-api-key>
+pulumi config set taskboard:includeProjectResources true
+pulumi up   # creates auth methods, platform, bucket, database, table, columns
 ```
+
+Verified against a live `appwrite-taskboard` project (region `fra`):
+all resources created, preview is a stable no-diff, and the server
+verifies JWTs from the new project end to end.
 
 Start the server:
 
