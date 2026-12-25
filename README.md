@@ -43,6 +43,11 @@ Start a new Codex turn after installation. Invoke the skill explicitly as
   worker backed by SQLite.
 - `examples/manual_ormed`: Routed + Ormed SQLite using `OrmDatabase` and manual
   table queries without models or code generation.
+- `examples/appwrite_taskboard`: Appwrite backend (Auth/TablesDB/Storage)
+  with a Routed + `server_native` trusted server, a Jaspr web frontend, a
+  Flutter mobile shell sharing the Dart models/contracts, and a Pulumi
+  Dart stack (`pulumi_appwrite`) provisioning the project. First slice:
+  scaffold plus end-to-end Appwrite JWT auth verified by the server.
 - `examples/deployment`: Pulumi Dart Docker image stack for both applications.
 
 Every example uses FVM and hosted framework packages. See each example's
